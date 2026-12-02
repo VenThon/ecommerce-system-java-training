@@ -22,6 +22,6 @@ public record UserUpdateRequest(
         String confirmedPassword,
 
         @NotBlank(message = "Role ID is required")
-        String roleId // Comma-separated role IDs
+        String roleId
 ) {
 }

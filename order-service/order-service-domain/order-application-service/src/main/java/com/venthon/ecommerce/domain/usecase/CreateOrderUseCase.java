@@ -14,6 +14,7 @@ import com.venthon.ecommerce.domain.mapper.OrderDomainMapper;
 import com.venthon.ecommerce.domain.port.output.BusinessRepository;
 import com.venthon.ecommerce.domain.port.output.CustomerRepository;
 import com.venthon.ecommerce.domain.port.output.OrderRepository;
+import com.venthon.ecommerce.domain.port.output.publisher.OrderCreatedMessagePublisher;
 import com.venthon.ecommerce.domain.service.OrderDomainService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +33,7 @@ public class CreateOrderUseCase {
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final BusinessRepository businessRepository;
+    private final OrderCreatedMessagePublisher orderCreatedMessagePublisher;
 
     @Transactional
     public CreateOrderResult execute(CreateOrderCommand createOrderCommand){
@@ -71,6 +73,9 @@ public class CreateOrderUseCase {
         if (saveOrder == null){
             throw new OrderDomainException("Cloud not save data into database");
         }
+
+        orderCreatedMessagePublisher.publish(orderCreatedEvent);
+
         return new CreateOrderResult(saveOrder.getId().value());
     }
 }
