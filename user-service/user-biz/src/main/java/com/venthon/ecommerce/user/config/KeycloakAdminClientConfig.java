@@ -38,23 +38,14 @@ public class KeycloakAdminClientConfig {
 
     public static final String REALM_NAME = "ecommerce";
 
-    @Value("${keycloak.admin.server-url}")
-    private String serverUrl;
-
-    @Value("${keycloak.admin.client-id}")
-    private String clientId;
-
-    @Value("${keycloak.admin.client-secret}")
-    private String clientSecret;
-
     @Bean
     public Keycloak keycloak() {
         return KeycloakBuilder.builder()
-                .serverUrl(serverUrl)
-                .realm(REALM_NAME)
+                .serverUrl("http://localhost:8888")
                 .grantType(OAuth2Constants.CLIENT_CREDENTIALS)
-                .clientId(clientId)
-                .clientSecret(clientSecret)
+                .clientId("ecommerce-admin-client")
+                .clientSecret("ToetUAbcfwlFTvynB3jLyVhtNYml2KOQqWtL17LaBAcsybTgxS58hm75sk9WQGCOMPN0S8AWUtQ4YSjlFfadH9")
+                .realm("ecommerce")
                 .build();
     }
 }

@@ -1,6 +1,9 @@
 package com.venthon.ecommerce.user.dto;
+import lombok.Builder;
+
 import java.util.Date;
 
+@Builder
 public record UserResponse(
         String id,
         String familyName,

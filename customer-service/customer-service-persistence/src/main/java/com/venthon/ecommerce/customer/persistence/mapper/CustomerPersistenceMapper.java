@@ -13,7 +13,8 @@ import org.mapstruct.Named;
 public interface CustomerPersistenceMapper {
     @Mapping(source="id.value", target = "id")
     @Mapping(source="email.value", target = "email")
-    @Mapping(source="phoneNumber.value", target = "phoneNumber")
+    //@Mapping(source="phoneNumber.value", target = "phoneNumber")
+    @Mapping(target = "phoneNumber", source = "phoneNumber.number")
     CustomerEntity customerToCustomerEntity(Customer customer);
 
 
