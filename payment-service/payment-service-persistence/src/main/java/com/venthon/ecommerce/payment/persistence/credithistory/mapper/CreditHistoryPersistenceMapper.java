@@ -2,7 +2,7 @@ package com.venthon.ecommerce.payment.persistence.credithistory.mapper;
 
 
 import com.venthon.ecommerce.domain.entity.CreditHistory;
-import com.venthon.ecommerce.payment.persistence.creditentry.entity.CreditHistoryEntity;
+import com.venthon.ecommerce.payment.persistence.credithistory.entity.CreditHistoryEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

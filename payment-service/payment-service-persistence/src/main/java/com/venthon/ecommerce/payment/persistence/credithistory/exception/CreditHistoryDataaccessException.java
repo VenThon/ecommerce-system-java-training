@@ -6,3 +6,4 @@ public class CreditHistoryDataaccessException extends RuntimeException {
         super(message);
     }
 }
+

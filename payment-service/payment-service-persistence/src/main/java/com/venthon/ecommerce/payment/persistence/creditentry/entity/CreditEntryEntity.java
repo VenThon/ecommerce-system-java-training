@@ -3,9 +3,7 @@ package com.venthon.ecommerce.payment.persistence.creditentry.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -13,10 +11,13 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "credit_entry")
 @Entity
-@Table(name = "credit_entries")
 public class CreditEntryEntity {
+
     @Id
     private UUID id;
     private UUID customerId;

@@ -3,9 +3,9 @@ package com.venthon.ecommerce.payment.persistence.credithistory.adapter;
 import com.venthon.ecommerce.domain.entity.CreditHistory;
 import com.venthon.ecommerce.domain.valueobject.CustomerId;
 import com.venthon.ecommerce.payment.domain.port.output.repository.CreditHistoryRepository;
-import com.venthon.ecommerce.payment.persistence.creditentry.entity.CreditHistoryEntity;
-import com.venthon.ecommerce.payment.persistence.creditentry.mapper.CreditHistoryPersistenceMapper;
-import com.venthon.ecommerce.payment.persistence.creditentry.repository.CreditHistoryJpaRepository;
+import com.venthon.ecommerce.payment.persistence.credithistory.entity.CreditHistoryEntity;
+import com.venthon.ecommerce.payment.persistence.credithistory.mapper.CreditHistoryPersistenceMapper;
+import com.venthon.ecommerce.payment.persistence.credithistory.repository.CreditHistoryJpaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

@@ -1,12 +1,21 @@
 package com.venthon.ecommerce.domain.service;
 
-import com.venthon.ecommerce.domain.valueobject.PaymentStatus;
+import com.venthon.ecommerce.domain.event.PaymentEvent;
 import com.venthon.ecommerce.domain.entity.CreditEntry;
 import com.venthon.ecommerce.domain.entity.CreditHistory;
 import com.venthon.ecommerce.domain.entity.Payment;
 
-public interface PaymentDomainService {
-    CreditHistory validateAndInitiatePayment(Payment payment, CreditEntry creditEntry);
+import java.util.List;
 
-    void updatePaymentStatus(Payment payment, PaymentStatus newPaymentStatus);
+public interface PaymentDomainService {
+
+    PaymentEvent validateAndInitiatePayment(Payment payment,
+                                            CreditEntry creditEntry,
+                                            List<CreditHistory> creditHistories,
+                                            List<String> failureMessages);
+
+    PaymentEvent validateAndCancelPayment(Payment payment,
+                                          CreditEntry creditEntry,
+                                          List<CreditHistory> creditHistories,
+                                          List<String> failureMessages);
 }

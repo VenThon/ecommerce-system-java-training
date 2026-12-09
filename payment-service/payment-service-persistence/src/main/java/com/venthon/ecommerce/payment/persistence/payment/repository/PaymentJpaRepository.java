@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.payment.persistence.payment.repository;
 
 
-import com.venthon.ecommerce.payment.persistence.creditentry.entity.PaymentEntity;
+import com.venthon.ecommerce.payment.persistence.payment.entity.PaymentEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

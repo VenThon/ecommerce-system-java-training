@@ -1,6 +1,7 @@
 package com.venthon.ecommerce.domain.exception;
 
 public class PaymentDomainException extends DomainException {
+
     public PaymentDomainException(String message) {
         super(message);
     }
@@ -9,3 +10,4 @@ public class PaymentDomainException extends DomainException {
         super(message, cause);
     }
 }
+

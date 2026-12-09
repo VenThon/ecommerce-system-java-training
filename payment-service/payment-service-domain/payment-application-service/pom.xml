@@ -12,10 +12,10 @@
     <artifactId>payment-application-service</artifactId>
 
     <dependencies>
-<!--        <dependency>-->
-<!--            <groupId>com.example</groupId>-->
-<!--            <artifactId>common-domain</artifactId>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>common-domain</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.example</groupId>
             <artifactId>payment-domain-core</artifactId>
