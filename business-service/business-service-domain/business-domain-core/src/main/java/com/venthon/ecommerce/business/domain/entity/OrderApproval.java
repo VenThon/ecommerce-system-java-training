@@ -1,10 +1,10 @@
 package com.venthon.ecommerce.business.domain.entity;
 
-import com.example.ecommerce.domain.entity.BaseEntity;
-import com.example.ecommerce.domain.valueobject.BusinessId;
-import com.example.ecommerce.domain.valueobject.OrderApprovalId;
-import com.example.ecommerce.domain.valueobject.OrderApprovalStatus;
-import com.example.ecommerce.domain.valueobject.OrderId;
+import com.venthon.ecommerce.domain.entity.BaseEntity;
+import com.venthon.ecommerce.domain.valueobject.BusinessId;
+import com.venthon.ecommerce.domain.valueobject.OrderApprovalId;
+import com.venthon.ecommerce.domain.valueobject.OrderApprovalStatus;
+import com.venthon.ecommerce.domain.valueobject.OrderId;
 
 public class OrderApproval extends BaseEntity<OrderApprovalId> {
     private final BusinessId businessId;

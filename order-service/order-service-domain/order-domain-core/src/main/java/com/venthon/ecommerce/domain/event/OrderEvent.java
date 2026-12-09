@@ -1,5 +1,4 @@
 package com.venthon.ecommerce.domain.event;
-import com.example.ecommerce.domain.event.DomainEvent;
 import com.venthon.ecommerce.domain.entity.Order;
 
 import java.time.ZonedDateTime;

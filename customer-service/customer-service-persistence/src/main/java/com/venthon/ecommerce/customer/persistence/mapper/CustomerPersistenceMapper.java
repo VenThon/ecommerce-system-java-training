@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.customer.persistence.mapper;
 
 
-import com.example.ecommerce.domain.valueobject.PhoneNumber;
+import com.venthon.ecommerce.domain.valueobject.PhoneNumber;
 import com.venthon.ecommerce.customer.domain.dto.CustomerResult;
 import com.venthon.ecommerce.customer.domain.entity.Customer;
 import com.venthon.ecommerce.customer.persistence.entity.CustomerEntity;

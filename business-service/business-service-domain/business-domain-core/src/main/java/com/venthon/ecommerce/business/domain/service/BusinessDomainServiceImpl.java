@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.business.domain.service;
 
 
-import com.example.ecommerce.domain.valueobject.OrderApprovalStatus;
+import com.venthon.ecommerce.domain.valueobject.OrderApprovalStatus;
 import com.venthon.ecommerce.business.domain.entity.Business;
 import com.venthon.ecommerce.business.domain.event.OrderApprovalEvent;
 import com.venthon.ecommerce.business.domain.event.OrderApprovedEvent;

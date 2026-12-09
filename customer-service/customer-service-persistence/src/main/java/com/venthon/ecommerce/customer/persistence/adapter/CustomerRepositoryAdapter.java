@@ -1,6 +1,6 @@
 package com.venthon.ecommerce.customer.persistence.adapter;
 
-import com.example.ecommerce.domain.valueobject.CustomerId;
+import com.venthon.ecommerce.domain.valueobject.CustomerId;
 import com.venthon.ecommerce.core.PageResponse;
 import com.venthon.ecommerce.customer.domain.dto.CustomerResult;
 import com.venthon.ecommerce.customer.domain.dto.GetCustomerByIdQuery;

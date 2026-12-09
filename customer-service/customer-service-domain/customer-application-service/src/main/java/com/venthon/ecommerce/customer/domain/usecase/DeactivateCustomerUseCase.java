@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.customer.domain.usecase;
 
 
-import com.example.ecommerce.domain.valueobject.CustomerId;
+import com.venthon.ecommerce.domain.valueobject.CustomerId;
 import com.venthon.ecommerce.customer.domain.dto.DeactivateCustomerCommand;
 import com.venthon.ecommerce.customer.domain.entity.Customer;
 import com.venthon.ecommerce.customer.domain.event.CustomerDeactivatedEvent;

@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.business.domain.event;
 
-import com.example.ecommerce.domain.event.DomainEvent;
-import com.example.ecommerce.domain.valueobject.BusinessId;
+import com.venthon.ecommerce.domain.event.DomainEvent;
+import com.venthon.ecommerce.domain.valueobject.BusinessId;
 import com.venthon.ecommerce.business.domain.entity.OrderApproval;
 
 import java.time.ZonedDateTime;

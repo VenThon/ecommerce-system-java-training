@@ -1,7 +1,6 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.example.ecommerce.domain.entity.AggregaeRoot;
-import com.example.ecommerce.domain.valueobject.BusinessId;
+import com.venthon.ecommerce.domain.valueobject.BusinessId;
 
 import java.util.List;
 

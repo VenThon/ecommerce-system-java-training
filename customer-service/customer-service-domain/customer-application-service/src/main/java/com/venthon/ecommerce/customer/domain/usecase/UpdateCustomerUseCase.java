@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.customer.domain.usecase;
 
-import com.example.ecommerce.domain.valueobject.CustomerId;
-import com.example.ecommerce.domain.valueobject.Email;
+import com.venthon.ecommerce.domain.valueobject.CustomerId;
+import com.venthon.ecommerce.domain.valueobject.Email;
 import com.venthon.ecommerce.customer.domain.dto.UpdateCustomerCommand;
 import com.venthon.ecommerce.customer.domain.dto.UpdateCustomerResult;
 import com.venthon.ecommerce.customer.domain.entity.Customer;

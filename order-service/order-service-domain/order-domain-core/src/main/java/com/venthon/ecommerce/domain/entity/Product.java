@@ -1,8 +1,7 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.example.ecommerce.domain.entity.BaseEntity;
-import com.example.ecommerce.domain.valueobject.Money;
-import com.example.ecommerce.domain.valueobject.ProductId;
+import com.venthon.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.ProductId;
 
 public class Product extends BaseEntity<ProductId> {
 

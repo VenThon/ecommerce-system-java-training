@@ -1,8 +1,7 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.example.ecommerce.domain.entity.AggregaeRoot;
-import com.example.ecommerce.domain.valueobject.*;
 import com.venthon.ecommerce.domain.exception.PaymentDomainException;
+import com.venthon.ecommerce.domain.valueobject.*;
 
 
 import java.time.ZoneId;

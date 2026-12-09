@@ -1,10 +1,9 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.example.ecommerce.domain.entity.BaseEntity;
-import com.example.ecommerce.domain.valueobject.CreditHistoryId;
-import com.example.ecommerce.domain.valueobject.CustomerId;
-import com.example.ecommerce.domain.valueobject.Money;
-import com.example.ecommerce.domain.valueobject.TransactionType;
+import com.venthon.ecommerce.domain.valueobject.CreditHistoryId;
+import com.venthon.ecommerce.domain.valueobject.CustomerId;
+import com.venthon.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.TransactionType;
 
 public class CreditHistory extends BaseEntity<CreditHistoryId> {
 

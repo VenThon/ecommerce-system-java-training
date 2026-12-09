@@ -1,8 +1,7 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.example.ecommerce.domain.entity.AggregaeRoot;
-import com.example.ecommerce.domain.valueobject.*;
 import com.venthon.ecommerce.domain.exception.OrderDomainException;
+import com.venthon.ecommerce.domain.valueobject.*;
 
 import java.util.List;
 import java.util.UUID;

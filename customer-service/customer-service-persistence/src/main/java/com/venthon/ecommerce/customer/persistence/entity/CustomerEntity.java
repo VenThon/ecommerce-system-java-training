@@ -1,8 +1,8 @@
 package com.venthon.ecommerce.customer.persistence.entity;
 
 
-import com.example.ecommerce.domain.valueobject.CustomerStatus;
-import com.example.ecommerce.domain.valueobject.LoyaltyTier;
+import com.venthon.ecommerce.domain.valueobject.CustomerStatus;
+import com.venthon.ecommerce.domain.valueobject.LoyaltyTier;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

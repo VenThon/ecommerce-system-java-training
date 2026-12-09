@@ -5,7 +5,7 @@ import com.venthon.ecommerce.domain.entity.Payment;
 import java.time.ZonedDateTime;
 import java.util.List;
 
-public abstract class PaymentEvent {
+public abstract class PaymentEvent implements DomainEvent<Payment> {
 
     private final Payment payment;
     private final ZonedDateTime createdAt;

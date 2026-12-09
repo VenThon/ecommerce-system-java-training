@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.customer.domain.exception;
 
 
-import com.example.ecommerce.domain.exception.DomainException;
+import com.venthon.ecommerce.domain.exception.DomainException;
 
 public class CustomerDomainException  extends DomainException {
     public CustomerDomainException(String message) {

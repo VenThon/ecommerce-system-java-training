@@ -1,9 +1,8 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.example.ecommerce.domain.entity.BaseEntity;
-import com.example.ecommerce.domain.valueobject.Money;
-import com.example.ecommerce.domain.valueobject.OrderId;
-import com.example.ecommerce.domain.valueobject.OrderItemId;
+import com.venthon.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.OrderId;
+import com.venthon.ecommerce.domain.valueobject.OrderItemId;
 import lombok.Getter;
 
 @Getter

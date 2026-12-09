@@ -1,8 +1,8 @@
 package com.venthon.ecommerce.domain.service;
 
-import com.example.ecommerce.domain.valueobject.CreditHistoryId;
-import com.example.ecommerce.domain.valueobject.PaymentStatus;
-import com.example.ecommerce.domain.valueobject.TransactionType;
+import com.venthon.ecommerce.domain.valueobject.CreditHistoryId;
+import com.venthon.ecommerce.domain.valueobject.PaymentStatus;
+import com.venthon.ecommerce.domain.valueobject.TransactionType;
 import com.venthon.ecommerce.domain.entity.CreditEntry;
 import com.venthon.ecommerce.domain.entity.CreditHistory;
 import com.venthon.ecommerce.domain.entity.Payment;

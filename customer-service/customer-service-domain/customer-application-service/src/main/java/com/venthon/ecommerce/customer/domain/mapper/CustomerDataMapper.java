@@ -1,8 +1,8 @@
 package com.venthon.ecommerce.customer.domain.mapper;
 
 
-import com.example.ecommerce.domain.valueobject.Email;
-import com.example.ecommerce.domain.valueobject.PhoneNumber;
+import com.venthon.ecommerce.domain.valueobject.Email;
+import com.venthon.ecommerce.domain.valueobject.PhoneNumber;
 import com.venthon.ecommerce.customer.domain.dto.CreateCustomerCommand;
 import com.venthon.ecommerce.customer.domain.entity.Customer;
 import org.springframework.stereotype.Component;

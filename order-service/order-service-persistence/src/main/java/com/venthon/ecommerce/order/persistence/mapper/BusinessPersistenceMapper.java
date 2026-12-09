@@ -1,9 +1,9 @@
 package com.venthon.ecommerce.order.persistence.mapper;
 
 
-import com.example.ecommerce.domain.valueobject.BusinessId;
-import com.example.ecommerce.domain.valueobject.Money;
-import com.example.ecommerce.domain.valueobject.ProductId;
+import com.venthon.ecommerce.domain.valueobject.BusinessId;
+import com.venthon.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.ProductId;
 import com.venthon.ecommerce.domain.entity.Business;
 import com.venthon.ecommerce.domain.entity.Product;
 import com.venthon.ecommerce.order.persistence.entity.BusinessEntity;

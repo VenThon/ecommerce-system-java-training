@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.order.persistence.entity;
 
 
-import com.example.ecommerce.domain.valueobject.OrderStatus;
+import com.venthon.ecommerce.domain.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

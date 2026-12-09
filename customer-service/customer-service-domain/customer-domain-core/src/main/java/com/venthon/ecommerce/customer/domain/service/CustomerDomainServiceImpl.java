@@ -1,8 +1,8 @@
 package com.venthon.ecommerce.customer.domain.service;
 
 
-import com.example.ecommerce.domain.valueobject.Email;
-import com.example.ecommerce.domain.valueobject.PhoneNumber;
+import com.venthon.ecommerce.domain.valueobject.Email;
+import com.venthon.ecommerce.domain.valueobject.PhoneNumber;
 import com.venthon.ecommerce.customer.domain.entity.Customer;
 import com.venthon.ecommerce.customer.domain.event.CustomerCreatedEvent;
 import com.venthon.ecommerce.customer.domain.event.CustomerDeactivatedEvent;

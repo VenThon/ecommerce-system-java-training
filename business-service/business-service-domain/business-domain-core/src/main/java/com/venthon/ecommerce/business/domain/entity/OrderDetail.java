@@ -1,9 +1,9 @@
 package com.venthon.ecommerce.business.domain.entity;
 
-import com.example.ecommerce.domain.entity.BaseEntity;
-import com.example.ecommerce.domain.valueobject.Money;
-import com.example.ecommerce.domain.valueobject.OrderId;
-import com.example.ecommerce.domain.valueobject.OrderStatus;
+import com.venthon.ecommerce.domain.entity.BaseEntity;
+import com.venthon.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.OrderId;
+import com.venthon.ecommerce.domain.valueobject.OrderStatus;
 
 import java.util.List;
 

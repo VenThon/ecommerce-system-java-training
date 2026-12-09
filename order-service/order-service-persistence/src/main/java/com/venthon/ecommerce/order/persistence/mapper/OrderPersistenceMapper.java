@@ -1,6 +1,6 @@
 package com.venthon.ecommerce.order.persistence.mapper;
 
-import com.example.ecommerce.domain.valueobject.StreetAddress;
+import com.venthon.ecommerce.domain.valueobject.StreetAddress;
 import com.venthon.ecommerce.domain.entity.Order;
 import com.venthon.ecommerce.domain.entity.OrderItem;
 import com.venthon.ecommerce.order.persistence.entity.OrderAddressEntity;

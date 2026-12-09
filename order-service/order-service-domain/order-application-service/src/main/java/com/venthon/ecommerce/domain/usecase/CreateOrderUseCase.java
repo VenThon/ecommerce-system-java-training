@@ -1,8 +1,8 @@
 package com.venthon.ecommerce.domain.usecase;
 
-import com.example.ecommerce.domain.valueobject.BusinessId;
-import com.example.ecommerce.domain.valueobject.Money;
-import com.example.ecommerce.domain.valueobject.ProductId;
+import com.venthon.ecommerce.domain.valueobject.BusinessId;
+import com.venthon.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.ProductId;
 import com.venthon.ecommerce.domain.dto.CreateOrderCommand;
 import com.venthon.ecommerce.domain.dto.CreateOrderResult;
 import com.venthon.ecommerce.domain.entity.Business;

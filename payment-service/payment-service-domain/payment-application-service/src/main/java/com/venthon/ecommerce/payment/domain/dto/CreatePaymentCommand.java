@@ -1,11 +1,15 @@
 package com.venthon.ecommerce.payment.domain.dto;
 
+import com.venthon.ecommerce.domain.valueobject.PaymentOrderStatus;
+
 import java.math.BigDecimal;
 import java.util.UUID;
 
 public record CreatePaymentCommand(
+        UUID paymentId,
         UUID orderId,
         UUID customerId,
-        BigDecimal price
+        BigDecimal price,
+        PaymentOrderStatus paymentOrderStatus
 ) {
 }

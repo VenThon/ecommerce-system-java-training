@@ -1,6 +1,4 @@
 package com.venthon.ecommerce.rocketmq.consumer;
-
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.common.message.MessageExt;
 import org.apache.rocketmq.spring.core.RocketMQListener;
@@ -9,9 +7,7 @@ import org.springframework.core.ResolvableType;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.util.ClassUtils;
-
-import java.io.IOException;
-
+import tools.jackson.databind.json.JsonMapper;
 
 @Slf4j
 public abstract class RocketMQConsumer<T> implements RocketMQListener<MessageExt> {
@@ -31,12 +27,7 @@ public abstract class RocketMQConsumer<T> implements RocketMQListener<MessageExt
 
     @Override
     public final void onMessage(MessageExt ext) {
-        T payload = null;
-        try {
-            payload = jsonMapper.readValue(ext.getBody(), payloadType);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        T payload = jsonMapper.readValue(ext.getBody(), payloadType);
 
         Message<T> message = MessageBuilder.withPayload(payload)
                 .copyHeaders(ext.getProperties())                 // event-id, event-type, KEYS, TAGS...

@@ -1,8 +1,7 @@
 package com.venthon.ecommerce.domain.entity;
-import com.example.ecommerce.domain.entity.BaseEntity;
-import com.example.ecommerce.domain.valueobject.CreditEntryId;
-import com.example.ecommerce.domain.valueobject.CustomerId;
-import com.example.ecommerce.domain.valueobject.Money;
+import com.venthon.ecommerce.domain.valueobject.CreditEntryId;
+import com.venthon.ecommerce.domain.valueobject.CustomerId;
+import com.venthon.ecommerce.domain.valueobject.Money;
 import com.venthon.ecommerce.domain.exception.PaymentDomainException;
 
 public class CreditEntry extends BaseEntity<CreditEntryId> {

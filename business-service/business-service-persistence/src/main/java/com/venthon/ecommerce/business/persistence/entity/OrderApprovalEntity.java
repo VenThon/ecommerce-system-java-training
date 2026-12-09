@@ -1,6 +1,6 @@
 package com.venthon.ecommerce.business.persistence.entity;
 
-import com.example.ecommerce.domain.valueobject.OrderApprovalStatus;
+import com.venthon.ecommerce.domain.valueobject.OrderApprovalStatus;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
