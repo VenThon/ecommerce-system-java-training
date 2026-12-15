@@ -1,6 +1,5 @@
 package com.venthon.ecommerce.domain.exception;
 
-
 public class PaymentNotFoundException extends DomainException {
 
     public PaymentNotFoundException(String message) {

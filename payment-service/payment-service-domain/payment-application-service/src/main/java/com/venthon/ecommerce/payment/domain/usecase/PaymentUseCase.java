@@ -28,9 +28,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PaymentUseCase implements PaymentRequestMessageListener {
 
+
     private final PaymentDomainService paymentDomainService;
     private final PaymentDomainMapper paymentDomainMapper;
-    private final CreditEntityRepository creditEntityRepository;
+    private final CreditEntityRepository creditEntryRepository;
     private final CreditHistoryRepository creditHistoryRepository;
     private final PaymentRepository paymentRepository;
     private final PaymentCompletedMessagePublisher paymentCompletedMessagePublisher;

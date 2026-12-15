@@ -1,6 +1,5 @@
 package com.venthon.ecommerce.domain.entity;
 
-import com.venthon.ecommerce.domain.exception.PaymentDomainException;
 import com.venthon.ecommerce.domain.valueobject.*;
 
 

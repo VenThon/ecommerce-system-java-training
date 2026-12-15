@@ -3,6 +3,7 @@ package com.venthon.ecommerce.payment.persistence.creditentry.adapter;
 
 import com.venthon.ecommerce.domain.entity.CreditEntry;
 import com.venthon.ecommerce.domain.valueobject.CustomerId;
+import com.venthon.ecommerce.payment.domain.port.output.repository.CreditEntityRepository;
 import com.venthon.ecommerce.payment.persistence.creditentry.mapper.CreditEntryPersistenceMapper;
 import com.venthon.ecommerce.payment.persistence.creditentry.repository.CreditEntryJpaRepository;
 import org.springframework.stereotype.Component;
@@ -10,7 +11,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component
-public class CreditEntryRepositoryImpl implements CreditEntryRepository {
+public class CreditEntryRepositoryImpl implements CreditEntityRepository {
 
     private final CreditEntryJpaRepository creditEntryJpaRepository;
     private final CreditEntryPersistenceMapper creditEntryPersistenceMapper;

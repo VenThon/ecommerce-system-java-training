@@ -14,10 +14,6 @@
     <dependencies>
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>common-persistence</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.example</groupId>
             <artifactId>payment-application-service</artifactId>
         </dependency>
         <dependency>
@@ -28,13 +24,5 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
         </dependency>
-        <dependency>
-            <groupId>jakarta.persistence</groupId>
-            <artifactId>jakarta.persistence-api</artifactId>
-        </dependency>
-
     </dependencies>
-
-
-
 </project>

@@ -1,6 +1,5 @@
 package com.venthon.ecommerce.payment.messaging.publisher;
 
-
 import com.venthon.ecommerce.domain.event.PaymentCompletedEvent;
 import com.venthon.ecommerce.payment.domain.port.output.message.PaymentCompletedMessagePublisher;
 import com.venthon.ecommerce.payment.messaging.mapper.PaymentMessagingMapper;

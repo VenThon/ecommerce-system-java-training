@@ -2,7 +2,6 @@ package com.venthon.ecommerce.domain.entity;
 import com.venthon.ecommerce.domain.valueobject.CreditEntryId;
 import com.venthon.ecommerce.domain.valueobject.CustomerId;
 import com.venthon.ecommerce.domain.valueobject.Money;
-import com.venthon.ecommerce.domain.exception.PaymentDomainException;
 
 public class CreditEntry extends BaseEntity<CreditEntryId> {
 
@@ -34,9 +33,6 @@ public class CreditEntry extends BaseEntity<CreditEntryId> {
 
     public Money getTotalCreditAmount() {
         return totalCreditAmount;
-    }
-
-    public CreditEntry orElseThrow(Object o) {
     }
 
     public static final class Builder {
