@@ -1,27 +1,15 @@
 package com.venthon.ecommerce.user.dto;
+import lombok.Builder;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import java.util.Date;
 
+@Builder
 public record UserUpdateRequest(
-        @NotBlank(message = "Username is required")
-        String username,
-
-        @NotBlank(message = "Email is required")
-        @Email(message = "Invalid email format")
-        String email,
-
-        @NotBlank(message = "Family name is required")
         String familyName,
-
-        @NotBlank(message = "Given name is required")
         String givenName,
-
-        String password,
-
-        String confirmedPassword,
-
-        @NotBlank(message = "Role ID is required")
-        String roleId
+        String gender,
+        String address,
+        Date birthday,
+        String mobilePhone
 ) {
 }

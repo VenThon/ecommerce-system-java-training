@@ -15,9 +15,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 })
 
 //@SpringBootApplication
-@SpringBootApplication(
-        scanBasePackages = "com.venthon.ecommerce"
-)
+//@SpringBootApplication(
+//        scanBasePackages = "com.venthon.ecommerce"
+//)
+@SpringBootApplication
 @EnableDiscoveryClient
 public class OrderServiceApplication {
     static void main(String[] args) {

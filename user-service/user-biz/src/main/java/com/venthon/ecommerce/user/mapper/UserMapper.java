@@ -1,6 +1,7 @@
 package com.venthon.ecommerce.user.mapper;
 
 import com.venthon.ecommerce.user.dto.UserCreateRequest;
+import com.venthon.ecommerce.user.dto.UserReplaceRequest;
 import com.venthon.ecommerce.user.dto.UserResponse;
 import com.venthon.ecommerce.user.dto.UserUpdateRequest;
 import com.venthon.ecommerce.user.entity.UserEntity;

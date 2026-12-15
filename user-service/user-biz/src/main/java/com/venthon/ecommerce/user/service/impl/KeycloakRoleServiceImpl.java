@@ -46,16 +46,4 @@ public class KeycloakRoleServiceImpl implements KeyCloakRoleService {
                 .toRepresentation();
     }
 
-    @Override
-    public List<UserRepresentation> getKeycloakUsersByRoleName(String roleName) {
-        try {
-            return keycloak.realm(KeycloakAdminClientConfig.REALM_NAME)
-                    .roles()
-                    .get(roleName)
-                    .getUserMembers();
-        } catch (NotFoundException e) {
-            throw new KeycloakException(HttpStatus.NOT_FOUND, "Role " + roleName + " not found");
-        }
-    }
-
 }

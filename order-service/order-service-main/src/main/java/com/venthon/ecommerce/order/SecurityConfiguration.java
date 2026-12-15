@@ -11,31 +11,30 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfiguration {
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
-
+    public SecurityFilterChain appFilterChain(HttpSecurity http) {
         // 1. Endpoints (secured, policy, permit)
-        httpSecurity.authorizeHttpRequests( endpoint -> endpoint
+        http.authorizeHttpRequests(endpoint -> endpoint
                 .requestMatchers("/nacos/config").permitAll()
                 .anyRequest().authenticated()
         );
 
         // 2. Stateless
-        httpSecurity.sessionManagement( session ->session
+        http.sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         );
 
-        //3. Disable(Cross -site Request Forgery)
-        httpSecurity.csrf(AbstractHttpConfigurer::disable);
+        // 3. Disable (Cross-site Request Forgery) CSRF
+        http.csrf(AbstractHttpConfigurer::disable);
 
-        //4. Disable form login
-        httpSecurity.formLogin(AbstractHttpConfigurer::disable);
+        // 4. Disable form login
+        http.formLogin(AbstractHttpConfigurer::disable);
 
-        //Security mechanism
-        httpSecurity.oauth2ResourceServer( oauth2 -> oauth2.jwt(Customizer.withDefaults())
-
+        // 5. Security mechanism
+        http.oauth2ResourceServer(oauth2 -> oauth2
+                .jwt(Customizer.withDefaults())
         );
 
-        return  httpSecurity.build();
+        return http.build();
     }
 
 

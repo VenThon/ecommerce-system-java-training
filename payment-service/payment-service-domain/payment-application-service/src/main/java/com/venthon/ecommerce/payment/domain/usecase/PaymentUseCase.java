@@ -13,8 +13,8 @@ import com.venthon.ecommerce.payment.domain.mapper.PaymentDomainMapper;
 import com.venthon.ecommerce.payment.domain.port.input.message.PaymentRequestMessageListener;
 import com.venthon.ecommerce.payment.domain.port.output.message.PaymentCancelledMessagePublisher;
 import com.venthon.ecommerce.payment.domain.port.output.message.PaymentCompletedMessagePublisher;
-import com.venthon.ecommerce.payment.domain.port.output.repository.CreditEntityRepository;
 import com.venthon.ecommerce.payment.domain.port.output.repository.CreditHistoryRepository;
+import com.venthon.ecommerce.payment.domain.port.output.repository.CreditEntityRepository;
 import com.venthon.ecommerce.payment.domain.port.output.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +30,7 @@ public class PaymentUseCase implements PaymentRequestMessageListener {
 
     private final PaymentDomainService paymentDomainService;
     private final PaymentDomainMapper paymentDomainMapper;
-    private final CreditEntityRepository creditEntryRepository;
+    private final CreditEntityRepository creditEntityRepository;
     private final CreditHistoryRepository creditHistoryRepository;
     private final PaymentRepository paymentRepository;
     private final PaymentCompletedMessagePublisher paymentCompletedMessagePublisher;

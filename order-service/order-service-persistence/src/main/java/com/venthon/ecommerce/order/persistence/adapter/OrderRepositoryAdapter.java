@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.order.persistence.adapter;
 
 import com.venthon.ecommerce.domain.entity.Order;
-import com.venthon.ecommerce.domain.port.output.OrderRepository;
+import com.venthon.ecommerce.domain.port.output.repository.OrderRepository;
 import com.venthon.ecommerce.order.persistence.entity.OrderEntity;
 import com.venthon.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
 import com.venthon.ecommerce.order.persistence.repository.OrderJpaRepository;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @RequiredArgsConstructor
-public class OrderRepositoryAdapter implements OrderRepository {
+public abstract class OrderRepositoryAdapter implements OrderRepository {
     private final OrderJpaRepository orderJpaRepository;
     private final OrderPersistenceMapper orderPersistenceMapper;
 

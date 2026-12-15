@@ -9,63 +9,70 @@ import java.util.UUID;
 // Mutable attributes អាចផ្លាស់ប្ដូរព័ត៌មានបាន
 // Immutable attributes មិនអាចផ្លាស់ប្ដូរព័ត៌មានបានទេ
 public class Order extends AggregaeRoot<OrderId> {
-
     private final CustomerId customerId;
+
     private final BusinessId businessId;
+
     private final StreetAddress deliveryAddress;
+
     private final Money price;
+
     private final List<OrderItem> items;
 
     private TrackingId trackingId;
     private OrderStatus orderStatus;
     private List<String> failureMessages;
 
+
+    // ========== start critical business logic ============= //
     public void validateOrder() {
         validateInitialOrder();
         validateTotalPrice();
         validateItemsPrice();
     }
 
-    private void validateInitialOrder() {
-        if (orderStatus != null || super.getId() != null) {
-            throw new OrderDomainException("Order is not in correct status for initialization");
-        }
+
+    public void initializeOrder() {
+        setId(new OrderId(UUID.randomUUID()));
+        trackingId = new TrackingId(UUID.randomUUID());
+        orderStatus = OrderStatus.PENDING;
+        initializeOrderItems();
     }
 
-    private void validateTotalPrice() {
-        if (price == null || !price.isGreaterThanZero()) {
-            throw new OrderDomainException("Total price must be greater than zero");
+
+    public void pay() {
+        if (orderStatus != OrderStatus.PENDING) {
+            throw new OrderDomainException("Order is not in correct state for pay operation");
         }
+        orderStatus = OrderStatus.PAID;
     }
 
-    private void validateItemPrice(OrderItem orderItem) {
-        if (!orderItem.isPriceValid()) {
-            throw new OrderDomainException("Order item price: " + orderItem.getPrice().getAmount() +
-                    " is not valid for product: " + orderItem.getProduct().getId().value());
-        }
-    }
-    private void validateItemsPrice() {
-        Money orderItemsTotalPrice = items.stream()
-                .map(orderItem -> {
-                    validateItemPrice(orderItem);
-                    return orderItem.getSubTotal();
-                })
-                .reduce(Money.ZERO, Money::add);
 
-//        System.out.println("Price: " + price.amount());
-//        System.out.println("Order Items Total Price: " + orderItemsTotalPrice.amount());
-        if (!price.equals(orderItemsTotalPrice)) {
-            throw new OrderDomainException("Total price: " + price.getAmount()
-                    + " is not equal to order items total price: " + orderItemsTotalPrice.getAmount());
+    public void approve() {
+        if (orderStatus != OrderStatus.PAID) {
+            throw new OrderDomainException("Order is not in correct state for approve operation");
         }
+        orderStatus = OrderStatus.APPROVED;
     }
 
-    private void initializeOrderItems() {
-        int itemCount = 1;
-        for (OrderItem item : items) {
-            item.initializeOrderItem(super.getId(), new OrderItemId(itemCount++));
+
+    public void initCancel(List<String> failureMessages) {
+        if (orderStatus != OrderStatus.PAID) {
+            throw new OrderDomainException("Order is not in correct state for init cancel operation");
         }
+        orderStatus = OrderStatus.CANCELLING;
+        updateFailureMessages(failureMessages);
     }
+
+
+    public void cancel(List<String> failureMessages) {
+        if (!(orderStatus == OrderStatus.CANCELLING || orderStatus == OrderStatus.PENDING)) {
+            throw new OrderDomainException("Order is not in correct state for cancel operation");
+        }
+        orderStatus = OrderStatus.CANCELLED;
+        updateFailureMessages(failureMessages);
+    }
+
 
     private void updateFailureMessages(List<String> failureMessages) {
         if (failureMessages != null && this.failureMessages != null) {
@@ -78,42 +85,61 @@ public class Order extends AggregaeRoot<OrderId> {
             this.failureMessages = failureMessages;
         }
     }
-    public void initializeOrder() {
-        setId(new OrderId(UUID.randomUUID()));
-        trackingId = new TrackingId(UUID.randomUUID());
-        orderStatus = OrderStatus.PENDING;
-        initializeOrderItems();
+
+
+    private void validateInitialOrder() {
+        if (orderStatus != null || super.getId() != null) {
+            throw new OrderDomainException("Order is not in correct status for initialization");
+        }
     }
 
-    public void pay() {
-        if (orderStatus != OrderStatus.PENDING) {
-            throw new OrderDomainException("Order is not in correct state for pay operation");
+
+    private void validateTotalPrice() {
+        if (price == null || !price.isGreaterThanZero()) {
+            throw new OrderDomainException("Total price must be greater than zero");
         }
-        orderStatus = OrderStatus.PAID;
     }
 
-    public void approve() {
-        if (orderStatus != OrderStatus.PAID) {
-            throw new OrderDomainException("Order is not in correct state for approve operation");
+
+    private void validateItemsPrice() {
+        Money orderItemsTotalPrice = items.stream()
+                .map(orderItem -> {
+                    validateItemPrice(orderItem);
+                    return orderItem.getSubTotal();
+                })
+                .reduce(Money.ZERO, Money::add);
+
+        System.out.println("Price: " + price.getAmount());
+        System.out.println("Order Items Total Price: " + orderItemsTotalPrice.getAmount());
+
+        if (!price.equals(orderItemsTotalPrice)) {
+            throw new OrderDomainException("Total price: " + price.getAmount()
+                    + " is not equal to order items total price: " + orderItemsTotalPrice.getAmount());
         }
-        orderStatus = OrderStatus.APPROVED;
     }
 
-    public void initCancel(List<String> failureMessages) {
-        if (orderStatus != OrderStatus.PAID) {
-            throw new OrderDomainException("Order is not in correct state for init cancel operation");
+
+    /**
+     * ផ្ទៀងផ្ទាត់តម្លៃ item
+     * @param orderItem នៃការបញ្ជាទិញ
+     * @author Num Somrithy ()
+     */
+    private void validateItemPrice(OrderItem orderItem) {
+        if (!orderItem.isPriceValid()) {
+            throw new OrderDomainException("Order item price: " + orderItem.getPrice().getAmount() +
+                    " is not valid for product: " + orderItem.getProduct().getId().value());
         }
-        orderStatus = OrderStatus.CANCELLING;
-        updateFailureMessages(failureMessages);
     }
 
-    public void cancel(List<String> failureMessages) {
-        if (!(orderStatus == OrderStatus.CANCELLING || orderStatus == OrderStatus.PENDING)) {
-            throw new OrderDomainException("Order is not in correct state for cancel operation");
+
+    private void initializeOrderItems() {
+        long itemCount = 1;
+        for (OrderItem item : items) {
+            item.initializeOrderItem(super.getId(), new OrderItemId(itemCount++));
         }
-        orderStatus = OrderStatus.CANCELLED;
-        updateFailureMessages(failureMessages);
     }
+
+    // ========== end critical business logic ============= //
 
 
     public CustomerId getCustomerId() {
@@ -166,8 +192,8 @@ public class Order extends AggregaeRoot<OrderId> {
 
 
     public static final class Builder {
-        public CustomerId customerId;
         private OrderId id;
+        private CustomerId customerId;
         private BusinessId businessId;
         private StreetAddress deliveryAddress;
         private Money price;
@@ -181,6 +207,11 @@ public class Order extends AggregaeRoot<OrderId> {
 
         public Builder id(OrderId val) {
             id = val;
+            return this;
+        }
+
+        public Builder customerId(CustomerId val) {
+            customerId = val;
             return this;
         }
 

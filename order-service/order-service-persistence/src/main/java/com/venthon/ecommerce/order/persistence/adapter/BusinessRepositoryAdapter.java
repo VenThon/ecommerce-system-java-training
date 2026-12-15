@@ -1,7 +1,7 @@
 package com.venthon.ecommerce.order.persistence.adapter;
 
 import com.venthon.ecommerce.domain.entity.Business;
-import com.venthon.ecommerce.domain.port.output.BusinessRepository;
+import com.venthon.ecommerce.domain.port.output.repository.BusinessRepository;
 import com.venthon.ecommerce.order.persistence.entity.BusinessEntity;
 import com.venthon.ecommerce.order.persistence.mapper.BusinessPersistenceMapper;
 import com.venthon.ecommerce.order.persistence.repository.BusinessJpaRepository;

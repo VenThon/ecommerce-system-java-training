@@ -1,5 +1,7 @@
 package com.venthon.ecommerce.user.controller;
 
+import com.alibaba.csp.sentinel.annotation.SentinelResource;
+import com.venthon.ecommerce.core.PageResponse;
 import com.venthon.ecommerce.user.dto.UserCreateRequest;
 import com.venthon.ecommerce.user.dto.UserUpdateRequest;
 import com.venthon.ecommerce.user.dto.UserResponse;
@@ -8,6 +10,7 @@ import java.util.List;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,46 +25,72 @@ public class UserController {
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public UserResponse create(
-            @Valid @RequestBody UserCreateRequest request
-    ) {
-        return userService.create(request);
+    public UserResponse create(@Valid @RequestBody UserCreateRequest userCreateRequest) {
+        return userService.create(userCreateRequest);
     }
 
-    @PutMapping("/{id}")
-    public UserResponse update(
-            @PathVariable String id,
-            @Valid @RequestBody UserUpdateRequest request
-    ) {
-        return userService.update(id, request);
+
+    @PatchMapping("/{id}")
+    public UserResponse update(@PathVariable String id,
+                               @RequestBody UserUpdateRequest userUpdateRequest) {
+        return userService.update(id, userUpdateRequest);
     }
 
-    @GetMapping
-    public List<UserResponse> getUsers() {
-        return userService.getUsers();
-    }
 
     @GetMapping("/{id}")
-    public UserResponse getUserById(
-            @PathVariable String id) {
-        return userService.getUserById(id);
+    public UserResponse getById(@PathVariable String id) {
+        return userService.getById(id);
     }
+
 
     @GetMapping("/username/{username}")
-    public UserResponse getUserByUsername(
-            @PathVariable String username) {
-        return userService.getUserByUsername(username);
+    public UserResponse getByUsername(@PathVariable String username) {
+        return userService.getByUsername(username);
     }
 
-    @GetMapping("/role/{roleName}")
-    public List<UserResponse> getUsersByRoleName(
-            @PathVariable String roleName) {
-        return userService.getUsersByRoleName(roleName);
+
+    @GetMapping("/roles/{roleName}")
+    public PageResponse<UserResponse> getUsersByRoleName(@PathVariable String roleName,
+                                                         @RequestParam(defaultValue = "0", required = false) int pageNumber,
+                                                         @RequestParam(defaultValue = "15", required = false) int pageSize) {
+        return userService.getUsersByRoleName(roleName, PageRequest.of(pageNumber, pageSize));
     }
 
-    @DeleteMapping("/{id}")
+
+    @SentinelResource(
+            value = "getUsers",
+            fallback = "getUsersFallback"
+    )
+    @GetMapping
+    public PageResponse<UserResponse> getUsers(@RequestParam(defaultValue = "0", required = false) int pageNumber,
+                                               @RequestParam(defaultValue = "15", required = false) int pageSize) {
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return userService.getUsers(PageRequest.of(pageNumber, pageSize));
+    }
+//
+//    public PageResponse<UserResponse> getUsersFallback(int pageNumber, int pageSize) {
+//        return null;
+//    }
+//
+//    public PageResponse<UserResponse> getUsersBlocked(int pageNumber,
+//                                               int pageSize,
+//                                               BlockException e) {
+//        IO.print(e.getMessage());
+//        return PageResponse.<UserResponse>builder()
+//                .items(List.of())
+//                .build();
+//    }
+
+
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) {
-        userService.delete(id);
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable String id) {
+        userService.deleteById(id);
     }
+
+
 }

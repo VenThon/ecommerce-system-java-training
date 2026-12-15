@@ -2,6 +2,8 @@
 server:
   port: 8550
   forward-headers-strategy: framework
+
+
 spring:
   application:
     name: order-service
@@ -38,7 +40,27 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
 rocketmq:
   name-server: 127.0.0.1:9876
   producer:
     group: ${spring.application.name}-group
+
+seata:
+  enabled: true
+  application-id: ${spring.application.name:}
+  tx-service-group: ${spring.application.name:}-tx-group
+  enable-auto-data-source-proxy: false
+  config:
+    type: file
+    file:
+      name: file.conf
+  client:
+    rm:
+      saga-json-parser: jackson
+  service:
+    vgroup-mapping:
+      ${spring.application.name}-tx-group: default
+    grouplist:
+      default: 127.0.0.1:8091
+    disable-global-transaction: true
