@@ -10,6 +10,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfiguration {
+
     @Bean
     public SecurityFilterChain appFilterChain(HttpSecurity http) {
         // 1. Endpoints (secured, policy, permit)
@@ -36,7 +37,5 @@ public class SecurityConfiguration {
 
         return http.build();
     }
-
-
 
 }

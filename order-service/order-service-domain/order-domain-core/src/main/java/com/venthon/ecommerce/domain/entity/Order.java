@@ -133,9 +133,13 @@ public class Order extends AggregaeRoot<OrderId> {
 
 
     private void initializeOrderItems() {
-        long itemCount = 1;
+        int itemCount = 1;
+
         for (OrderItem item : items) {
-            item.initializeOrderItem(super.getId(), new OrderItemId(itemCount++));
+            item.initializeOrderItem(
+                    super.getId(),
+                    new OrderItemId((long) itemCount++)
+            );
         }
     }
 

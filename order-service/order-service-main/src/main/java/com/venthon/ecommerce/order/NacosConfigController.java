@@ -1,8 +1,6 @@
 package com.venthon.ecommerce.order;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +11,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/nacos/config")
-//@RefreshScope
 
 @RequiredArgsConstructor
 public class NacosConfigController {

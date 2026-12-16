@@ -3,6 +3,8 @@ server:
 
 
 spring:
+  reactor:
+    context-propagation: auto
   application:
     name: gateway-service
   profiles:
@@ -98,7 +100,33 @@ management:
   endpoints:
     web:
       exposure:
-        include: 'health,info,gateway'
+        include: '*'
+  info:
+    env:
+      enabled: true
+  opentelemetry:
+    resource-attributes:
+      service.name: ${spring.application.name}
+      deployment.environment: "development"
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+        step: 10s
+  metrics:
+    tags:
+      application: ${spring.application.name}
   endpoint:
     gateway:
       access: read_only
@@ -124,3 +152,4 @@ springdoc:
     #enabled: false
     #api-docs:
     #enabled: false
+

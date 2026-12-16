@@ -19,13 +19,15 @@ import java.util.UUID;
 @Table(name = "orders")
 public class OrderEntity {
     @Id
-
     private UUID id;
-    private  UUID customerId;
+
+    private UUID customerId;
+
     private UUID businessId;
+
     private BigDecimal price;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<OrderItemEntity> items;
 
     @OneToOne(cascade = CascadeType.ALL)
@@ -36,5 +38,5 @@ public class OrderEntity {
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
 
-    private String failureMessages; //message1, message2,
+    private String failureMessages; // message1;message2
 }

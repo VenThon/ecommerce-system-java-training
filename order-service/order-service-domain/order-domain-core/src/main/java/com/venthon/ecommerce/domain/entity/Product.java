@@ -5,8 +5,8 @@ import com.venthon.ecommerce.domain.valueobject.ProductId;
 
 public class Product extends BaseEntity<ProductId> {
 
-    private  String name;
-    private  Money price;
+    private String name;
+    private Money price;
 
     public String getName() {
         return name;
@@ -16,10 +16,10 @@ public class Product extends BaseEntity<ProductId> {
         return price;
     }
 
-   public void updateConfirmedNameAndPrice(String name, Money price){
+    public void updateConfirmedNameAndPrice(String name, Money price) {
         this.name = name;
         this.price = price;
-   }
+    }
 
     private Product(Builder builder) {
         super.setId(builder.id);

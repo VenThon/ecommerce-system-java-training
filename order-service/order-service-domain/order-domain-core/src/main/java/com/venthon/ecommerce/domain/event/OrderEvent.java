@@ -12,12 +12,12 @@ public abstract class OrderEvent implements DomainEvent<Order> {
         this.createdAt = createdAt;
     }
 
-    public ZonedDateTime getCreatedAt() {
-        return createdAt;
-    }
-
     public Order getOrder() {
         return order;
+    }
+
+    public ZonedDateTime getCreatedAt() {
+        return createdAt;
     }
 
 }

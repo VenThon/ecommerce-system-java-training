@@ -25,7 +25,6 @@ public interface OrderPersistenceMapper {
     @Mapping(source = "failureMessages", target = "failureMessages", qualifiedByName = "mapFailureMessages")
     OrderEntity orderToOrderEntity(Order order);
 
-
     @Mapping(target = "id", expression = "java(UUID.randomUUID())")
     OrderAddressEntity deliveryAddressToOrderAddressEntity(StreetAddress deliveryAddress);
 
@@ -33,14 +32,6 @@ public interface OrderPersistenceMapper {
     default String mapFailureMessages(List<String> failureMessages) {
         return failureMessages == null ? "" : String.join(",", failureMessages);
     }
-
-    @Mapping(target = "id.value", source = "id")
-    @Mapping(target = "customerId.value", source = "customerId")
-    @Mapping(target = "businessId.value", source = "businessId")
-    @Mapping(target = "price.amount", source = "price")
-    @Mapping(target = "trackingId.value", source = "trackingId")
-    @Mapping(target = "failureMessages", source = "failureMessages", qualifiedByName = "mapFailureMessagesToList")
-    Order orderEntityToOrder(OrderEntity orderEntity);
 
 
     // Issue Map List<OrderItem> to List<OrderItemEntity>
@@ -50,13 +41,21 @@ public interface OrderPersistenceMapper {
     @Mapping(source = "subTotal.amount", target = "subTotal")
     OrderItemEntity orderItemToOrderItemEntity(OrderItem orderItem);
 
+    @Mapping(target = "id.value", source = "id")
+    @Mapping(target = "customerId.value", source = "customerId")
+    @Mapping(target = "businessId.value", source = "businessId")
+    @Mapping(target = "price.amount", source = "price")
+    @Mapping(target = "trackingId.value", source = "trackingId")
+    @Mapping(target = "deliveryAddress", source = "orderAddress")
+    @Mapping(target = "failureMessages", source = "failureMessages", qualifiedByName = "mapFailureMessagesToList")
+    Order orderEntityToOrder(OrderEntity orderEntity);
+
     // Issue Map List<OrderItemEntity> to List<OrderItem>
     @Mapping(target = "id.value", source = "id")
     @Mapping(target = "product.id.value", source = "productId")
     @Mapping(target = "price.amount", source = "price")
     @Mapping(target = "subTotal.amount", source = "subTotal")
     OrderItem orderItemEntityToOrderItem(OrderItemEntity orderItemEntity);
-
 
     @Named("mapFailureMessagesToList")
     default List<String> mapFailureMessagesToList(String failureMessages) {

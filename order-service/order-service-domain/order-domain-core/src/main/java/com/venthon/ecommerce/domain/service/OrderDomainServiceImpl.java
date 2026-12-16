@@ -12,12 +12,14 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.List;
 
+
 public class OrderDomainServiceImpl implements OrderDomainService {
+
     @Override
     public OrderCreatedEvent validateAndInitiateOrder(Order order, Business business) {
-        // validateBusiness(business);
-        if(!business.isActive()){
-            throw new OrderDomainException("Business with ID: " + business.getId() + "is not currently active");
+        // Validate business
+        if (!business.isActive()) {
+            throw new OrderDomainException("Business wit ID: " +  business.getId() + "is not currently active");
         }
 
         // Set order product information

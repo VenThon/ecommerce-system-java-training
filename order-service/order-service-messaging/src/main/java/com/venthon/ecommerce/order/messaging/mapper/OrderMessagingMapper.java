@@ -1,8 +1,9 @@
-package co.istad.chanchhaya.ecommerce.order.messaging.mapper;
+package com.venthon.ecommerce.order.messaging.mapper;
 
-import co.istad.chanchhaya.ecommerce.order.domain.dto.CancelOrderPaymentCommand;
-import co.istad.chanchhaya.ecommerce.order.domain.dto.CompleteOrderPaymentCommand;
-import co.istad.chanchhaya.ecommerce.rocketmq.model.PaymentResponseModel;
+
+import com.venthon.ecommerce.domain.dto.CancelOrderPaymentCommand;
+import com.venthon.ecommerce.domain.dto.CompleteOrderPaymentCommand;
+import com.venthon.ecommerce.rocketmq.model.PaymentResponseModel;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

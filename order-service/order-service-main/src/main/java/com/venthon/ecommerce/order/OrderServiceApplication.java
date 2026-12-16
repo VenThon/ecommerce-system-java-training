@@ -9,15 +9,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @EntityScan(basePackages = {
         "com.venthon.ecommerce.order.persistence"
 })
-
 @EnableJpaRepositories(basePackages = {
         "com.venthon.ecommerce.order.persistence"
 })
-
-//@SpringBootApplication
-//@SpringBootApplication(
-//        scanBasePackages = "com.venthon.ecommerce"
-//)
+//@SpringBootApplication(scanBasePackages = "com.venthon.ecommerce.order.persistence")
 @SpringBootApplication
 @EnableDiscoveryClient
 public class OrderServiceApplication {

@@ -9,7 +9,7 @@ import java.util.List;
 public class Business extends AggregaeRoot<BusinessId> {
 
     private final List<Product> products;
-    private boolean active;
+    private final boolean active;
 
     public List<Product> getProducts() {
         return products;

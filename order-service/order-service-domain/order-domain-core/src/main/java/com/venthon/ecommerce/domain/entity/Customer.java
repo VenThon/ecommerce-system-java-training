@@ -14,6 +14,10 @@ public class Customer extends AggregaeRoot<CustomerId> {
         givenName = builder.givenName;
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public String getUsername() {
         return username;
     }
@@ -26,10 +30,6 @@ public class Customer extends AggregaeRoot<CustomerId> {
         return givenName;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
 
     public static final class Builder {
         private CustomerId id;
@@ -38,10 +38,6 @@ public class Customer extends AggregaeRoot<CustomerId> {
         private String givenName;
 
         private Builder() {
-        }
-
-        public static Builder builder() {
-            return new Builder();
         }
 
         public Builder id(CustomerId val) {
